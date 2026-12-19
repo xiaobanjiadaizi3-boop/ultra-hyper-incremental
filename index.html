@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドパドパ・コア</title>
+<meta name="claude:search" content="ドパドパ・コアは、黄色い笑顔のコアを連打してドーパミンを稼ぐインクリメンタル（放置・クリッカー）ゲームです。コンボ、クリティカル、フィーバー、ラッキースター、生成器、強化、実績、覚醒（転生）があり、数字は万・億・兆から無量大数まで膨らみます。マゼンタの画面にパーティクルと効果音が弾けるクッキークリッカー系の遊びです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8175d,#b80f4a);--ink:#fff;--wine:#3b0a1e;--wine2:#56102d;--lemon:#ffe14d;--mint:#3ff2c0;--dim:#f6b9cf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background-color .4s}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+h1,h2,.big{font-family:"Dela Gothic One","M PLUS Rounded 1c",sans-serif;font-weight:400;line-height:1.05;margin:0}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;max-width:1240px;margin:auto}
+header h1{font-size:clamp(22px,4vw,32px);flex:1}
+header h1 span{color:var(--lemon)}
+.hbtn{min-height:44px;padding:0 14px;border-radius:22px;background:var(--wine);font-weight:800;font-size:14px}
+main{display:grid;gap:16px;max-width:1240px;margin:auto;padding:0 16px 24px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}#side{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}}
+#stage{position:relative;overflow:hidden;text-align:center;padding:8px 0 16px;display:flex;flex-direction:column;align-items:center}
+#dp{font-size:clamp(40px,8vw,64px);text-shadow:0 4px 0 var(--wine);word-break:keep-all;overflow-wrap:anywhere}
+#dpl{font-weight:800;opacity:.9;font-size:15px}
+#dps{font-weight:800;font-size:18px;color:var(--lemon);margin-top:2px}
+#corewrap{position:relative;width:min(80vw,380px);aspect-ratio:1;margin:18px 0 6px;display:grid;place-items:center}
+#rays{position:absolute;inset:-22%;border-radius:50%;background:repeating-conic-gradient(rgba(255,225,77,.35) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 18s linear infinite;pointer-events:none}
+body.fever #rays{animation-duration:2.5s;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 9deg,transparent 9deg 18deg)}
+@keyframes spin{to{transform:rotate(1turn)}}
+#core{position:relative;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 7%,#fff6b0 13%,#ffd400 46%,#ff9a00 100%);box-shadow:0 14px 0 #c4005a,0 0 0 10px rgba(255,255,255,.18),0 30px 60px rgba(59,10,30,.5);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#core:active{box-shadow:0 6px 0 #c4005a,0 0 0 10px rgba(255,255,255,.18),0 20px 40px rgba(59,10,30,.5)}
+.eye{position:absolute;top:38%;width:11%;height:17%;background:var(--wine);border-radius:50%;transition:height .1s}
+.eye.l{left:30%}.eye.r{right:30%}
+.eye::after{content:"";position:absolute;width:38%;height:30%;background:#fff;border-radius:50%;top:16%;left:18%}
+#mouth{position:absolute;left:50%;top:60%;width:26%;height:13%;transform:translateX(-50%);background:var(--wine);border-radius:0 0 999px 999px}
+.cheek{position:absolute;top:56%;width:13%;height:7%;border-radius:50%;background:#ff6f91;opacity:.7}
+.cheek.l{left:15%}.cheek.r{right:15%}
+body.fever .eye{height:5%;top:44%;border-radius:999px 999px 0 0;background:transparent;border:5px solid var(--wine);border-bottom:0}
+body.fever .eye::after{display:none}
+body.fever #mouth{height:20%;width:32%}
+#combo{min-height:34px;font-size:26px;color:var(--lemon);text-shadow:0 3px 0 var(--wine)}
+#combo small{font-size:15px;color:#fff;font-family:"M PLUS Rounded 1c"}
+#feverbox{width:min(90%,420px);margin-top:6px}
+#feverlbl{display:flex;justify-content:space-between;font-weight:800;font-size:13px}
+#fbar{height:16px;border-radius:9px;background:var(--wine);overflow:hidden;margin-top:3px;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
+#fbar i{display:block;height:100%;width:0;background:var(--lemon);border-radius:9px;transition:width .1s}
+body.fever #fbar i{background:#fff}
+#buffs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:36px;margin-top:10px}
+.buff{background:var(--lemon);color:var(--wine);font-weight:800;border-radius:18px;padding:5px 12px;font-size:14px;animation:pulse .6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.07)}}
+@keyframes feverbg{0%{background-color:#e8175d}25%{background-color:#ff6a00}50%{background-color:#00b894}75%{background-color:#2f6bff}100%{background-color:#e8175d}}
+body.fever{animation:feverbg 2s linear infinite}
+#side{background:var(--wine);border-radius:22px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+#tabs{display:flex;gap:4px;padding:8px;background:var(--wine2);overflow-x:auto}
+#tabs button{flex:1 0 auto;min-height:44px;padding:0 14px;border-radius:14px;font-weight:800;position:relative}
+#tabs button[aria-selected=true]{background:var(--lemon);color:var(--wine)}
+.badge{position:absolute;top:2px;right:2px;background:var(--mint);color:var(--wine);border-radius:9px;font-size:12px;padding:0 6px;line-height:18px}
+.panel{padding:10px;overflow-y:auto;flex:1}
+.panel[hidden]{display:none}
+#modes{display:flex;gap:6px;margin-bottom:8px}
+#modes button{flex:1;min-height:40px;border-radius:12px;background:var(--wine2);font-weight:800}
+#modes button.on{background:#fff;color:var(--wine)}
+.gen{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:16px;background:var(--wine2);margin-bottom:8px;position:relative;overflow:hidden;transition:transform .08s,opacity .2s}
+.gen:active{transform:scale(.98)}
+.gen.no{opacity:.5}
+.gen.ok{box-shadow:inset 0 0 0 2px var(--lemon)}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:"Dela Gothic One";font-size:26px;color:var(--wine)}
+.gn{font-weight:800;font-size:16px}
+.gd{font-size:13px;color:var(--dim)}
+.gc{font-weight:800;color:var(--lemon);font-size:15px}
+.go{font-family:"Dela Gothic One";font-size:28px;text-align:right}
+.gp{position:absolute;left:0;bottom:0;height:4px;background:var(--mint);transition:width .2s}
+.gen.lock{filter:brightness(.6)}
+.gen[hidden]{display:none}
+.gen.flash{animation:flash .35s}
+@keyframes flash{0%{background:#fff}100%{background:var(--wine2)}}
+#ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.up{min-height:96px;text-align:left;padding:10px;border-radius:16px;background:var(--wine2);display:flex;flex-direction:column;gap:2px}
+.up b{font-size:14px}
+.up span{font-size:13px;color:var(--dim)}
+.up em{font-style:normal;font-weight:800;color:var(--lemon);margin-top:auto}
+.up.ok{background:var(--lemon);color:var(--wine)}.up.ok span,.up.ok em{color:var(--wine)}
+.up.no{opacity:.55}
+.empty{color:var(--dim);padding:20px;text-align:center}
+#achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.ach{padding:8px 10px;border-radius:12px;background:var(--wine2);font-size:13px;color:var(--dim)}
+.ach b{display:block;color:#fff;font-size:14px}
+.ach.on{background:var(--mint);color:var(--wine)}.ach.on b{color:var(--wine)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border-bottom:1px solid var(--wine2)}
+.row b{color:var(--lemon)}
+#pbig{font-size:44px;color:var(--lemon);text-align:center;margin:10px 0 0}
+#pbtn{width:100%;min-height:56px;border-radius:16px;background:var(--mint);color:var(--wine);font-weight:800;font-size:18px;margin:12px 0}
+#pbtn:disabled{opacity:.4;cursor:default}
+#pbtn.warn{background:var(--lemon)}
+p.note{font-size:14px;color:var(--dim);margin:6px 4px}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
+.pop{position:fixed;pointer-events:none;z-index:6;font-family:"Dela Gothic One";font-size:22px;color:#fff;text-shadow:0 3px 0 var(--wine);animation:up .9s ease-out forwards;white-space:nowrap;transform:translate(-50%,-50%)}
+.pop.crit{font-size:38px;color:var(--lemon)}
+@keyframes up{0%{opacity:0;margin-top:0;scale:.6}15%{opacity:1;scale:1.25}100%{opacity:0;margin-top:-110px;scale:1}}
+#banner{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;text-align:center;width:max-content;max-width:94vw}
+#banner div{font-family:"Dela Gothic One";font-size:clamp(34px,8vw,72px);color:var(--lemon);text-shadow:0 5px 0 var(--wine),0 0 30px rgba(255,255,255,.6);animation:ban 1.8s ease-out forwards}
+#banner small{display:block;font-size:.38em;color:#fff}
+@keyframes ban{0%{transform:scale(.3) rotate(-8deg);opacity:0}12%{transform:scale(1.15) rotate(3deg);opacity:1}22%{transform:scale(1) rotate(0)}80%{opacity:1}100%{opacity:0;transform:scale(1.1) translateY(-30px)}}
+#toasts{position:fixed;right:12px;bottom:12px;z-index:9;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+.toast{background:var(--mint);color:var(--wine);border-radius:14px;padding:10px 14px;font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.2);animation:tin 3.2s forwards;max-width:300px}
+.toast small{display:block;font-weight:500}
+@keyframes tin{0%{transform:translateX(120%)}10%,85%{transform:none;opacity:1}100%{transform:translateX(120%);opacity:0}}
+.star{position:fixed;z-index:7;width:84px;height:84px;animation:bob 1.2s ease-in-out infinite alternate,fade 13s linear forwards;filter:drop-shadow(0 0 14px #fff)}
+.star svg{width:100%;height:100%;animation:spin 4s linear infinite}
+@keyframes bob{to{translate:0 -18px}}
+@keyframes fade{0%,85%{opacity:1}100%{opacity:0}}
+#modal{position:fixed;inset:0;z-index:10;background:rgba(59,10,30,.75);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+#modal>div{background:var(--lemon);color:var(--wine);border-radius:24px;padding:24px;max-width:420px;text-align:center}
+#modal h2{font-size:32px}
+#modal p{font-size:17px}
+#modal button{min-height:48px;padding:0 28px;border-radius:24px;background:var(--wine);color:#fff;font-weight:800}
+#flashw{position:fixed;inset:0;background:#fff;z-index:11;pointer-events:none;opacity:0}
+footer{text-align:center;font-size:13px;opacity:.75;padding:0 16px 20px}
+@media(prefers-reduced-motion:reduce){#rays,.star svg,.buff,body.fever{animation:none}.star{animation:fade 13s linear forwards}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ドパドパ<span>・</span>コア</h1>
+  <button class="hbtn" id="mute" aria-pressed="false">音 オン</button>
+  <button class="hbtn" id="savebtn">保存</button>
+</header>
+<main>
+  <section id="stage">
+    <div id="dp" class="big">0</div>
+    <div id="dpl">ドーパミン</div>
+    <div id="dps">毎秒 0</div>
+    <div id="corewrap">
+      <div id="rays"></div>
+      <button id="core" aria-label="コアを叩いてドーパミンを出す">
+        <i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i id="mouth"></i>
+      </button>
+    </div>
+    <div id="combo" class="big"></div>
+    <div id="feverbox">
+      <div id="feverlbl"><span>フィーバーゲージ</span><span id="fpct">0%</span></div>
+      <div id="fbar"><i></i></div>
+    </div>
+    <div id="buffs"></div>
+  </section>
+  <section id="side">
+    <div id="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-p="pg">生成器</button>
+      <button role="tab" aria-selected="false" data-p="pu">強化<span class="badge" id="ubadge" hidden>0</span></button>
+      <button role="tab" aria-selected="false" data-p="pa">実績<span class="badge" id="abadge" hidden>0</span></button>
+      <button role="tab" aria-selected="false" data-p="pp">覚醒</button>
+    </div>
+    <div class="panel" id="pg">
+      <div id="modes"><button data-m="1" class="on">×1</button><button data-m="10">×10</button><button data-m="100">×100</button><button data-m="0">最大</button></div>
+      <div id="gens"></div>
+    </div>
+    <div class="panel" id="pu" hidden><div id="ups"></div></div>
+    <div class="panel" id="pa" hidden><p class="note" id="anote"></p><div id="achs"></div></div>
+    <div class="panel" id="pp" hidden>
+      <p class="note">これまでの稼ぎを捨てて覚醒すると「覚醒の結晶」が手に入ります。結晶1個につき全生産とクリックが永久に+10%。実績と結晶は残ります。</p>
+      <div id="pbig" class="big">+0</div>
+      <p class="note" style="text-align:center" id="pnext"></p>
+      <button id="pbtn" disabled>覚醒する</button>
+      <div id="stats"></div>
+    </div>
+  </section>
+</main>
+<footer>コアを連打してコンボをつなぐと音程が上がり、ゲージが満ちるとフィーバー。光る星が出たらすかさず叩いてください。進行はこのブラウザに自動保存されます。</footer>
+<canvas id="fx"></canvas>
+<div id="banner"></div>
+<div id="toasts"></div>
+<div id="flashw"></div>
+<div id="modal" hidden><div><h2 id="mh">おかえり！</h2><p id="mp"></p><button id="mok">受け取る</button></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='dopa-core-v1';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- 数字表記（万・億・兆…無量大数） ----------
+const UNITS=['','万','億','兆','京','垓','秭','穣','溝','澗','正','載','極','恒河沙','阿僧祇','那由他','不可思議','無量大数'];
+function unitIdx(n){return n<1e4?0:Math.min(UNITS.length-1,Math.floor(Math.log10(n)/4))}
+function fmt(n){
+  if(!isFinite(n))return '∞';
+  if(n<0)return '-'+fmt(-n);
+  if(n<100)return (Math.floor(n*10)/10).toLocaleString('ja-JP');
+  if(n<1e4)return Math.floor(n).toLocaleString('ja-JP');
+  const u=unitIdx(n);
+  if(u>=UNITS.length-1&&n>=1e72)return n.toExponential(2).replace('e+','e');
+  const v=n/10**(u*4);
+  return (v<1000?String(Number(v.toPrecision(4))):String(Math.floor(v)))+UNITS[u];
+}
+
+// ---------- データ ----------
+const GENS=[
+ ['脳','ニューロン','ぴりっと発火する',15,0.1,'#ffe14d'],
+ ['繋','シナプス','快感を中継する',100,1,'#3ff2c0'],
+ ['回','快感回路','ぐるぐる回る',1100,8,'#8fd3ff'],
+ ['引','ガチャ脳','次こそ当たる気がする',12000,47,'#ffb36b'],
+ ['鳴','通知ベル','未読が止まらない',130000,260,'#c9a7ff'],
+ ['配','ライブ配信','投げ銭が飛び交う',1.4e6,1400,'#ff8fa3'],
+ ['籤','宝くじ工場','毎秒どこかで一等',2e7,7800,'#b5f56b'],
+ ['宙','ドーパ衛星','宇宙から脳汁を照射',3.3e8,44000,'#7ff0ff'],
+ ['爆','ビッグバン','宇宙ごと気持ちいい',5.1e9,260000,'#ffd1f0'],
+ ['神','脳汁の神','すべての快楽の源',7.5e10,1.6e6,'#ffffff'],
+ ['無','無量大脳','数えるのをやめた',1e12,1e7,'#ffe14d'],
+].map(([k,n,d,c,r,col])=>({k,n,d,c,r,col}));
+const MILE=[10,25,50,100,150,200,250,300,400,500,600,700,800,900,1000];
+const R=1.15;
+
+const UPS=[];
+const U=(id,name,desc,cost,kind,v,req)=>UPS.push({id,name,desc,cost,kind,v,req});
+[['強めの連打',100,2],['指の筋トレ',500,2],['連打職人',1e4,2],['光速の指',1e7,5],['神の指',1e13,10],['宇宙の指',1e19,10]].forEach(([n,c,v],i)=>U('c'+i,n,`クリック×${v}`,c,'cm',v));
+[['生産をつまむ',1e5,.01],['生産をすくう',1e9,.02],['生産をかじる',1e12,.03],['生産を飲む',1e16,.05],['生産をまるのみ',1e21,.08]].forEach(([n,c,v],i)=>U('d'+i,n,`毎秒生産の${v*100}%をクリックに加算`,c,'cd',v));
+U('k0','急所を知る','クリティカル率+5%',5e4,'kc',.05);
+U('k1','痛快の極み','クリティカル倍率 12→30',5e6,'km',30);
+U('k2','会心の指先','クリティカル率+7%',5e9,'kc',.07);
+U('s0','星読み','ラッキースターが出やすくなる',2e5,'ss',.6);
+U('s1','流れ星の尾','スターの効果時間×2',2e8,'sd',2);
+U('s2','星降る夜','ラッキースターがさらに出やすい',2e11,'ss',.6);
+U('f0','脳汁ポンプ','フィーバーゲージ増加+60%',3e4,'ff',1.6);
+U('f1','延長戦','フィーバー時間+6秒',3e7,'ft',6);
+U('f2','超フィーバー','フィーバー倍率×2',3e10,'fm',2);
+[['快楽ブースト',1e6,1.5],['報酬系ハック',1e9,1.5],['幸福の暴走',1e12,2],['恍惚の臨界',1e15,2],['脳汁特異点',1e18,3],['多幸宇宙',1e22,3],['無限の悦び',1e27,5]].forEach(([n,c,v],i)=>U('g'+i,n,`全生産×${v}`,c,'gm',v));
+const GUT=[1,5,25,50,100,150,200,300];
+const GUC=[10,50,500,5e4,5e6,5e8,5e10,5e13];
+GENS.forEach((g,gi)=>GUT.forEach((t,k)=>U(`u${gi}_${k}`,`${g.n} 強化${k+1}`,`${g.n}の生産×${k>=5?3:2}`,g.c*GUC[k],'gu',k>=5?3:2,{g:gi,t})));
+
+const ACH=[];
+const A=(id,name,desc,f)=>ACH.push({id,name,desc,f});
+for(let p=2;p<=40;p+=2)A('t'+p,`脳汁 ${fmt(10**p)}`,`累計 ${fmt(10**p)} 獲得`,()=>S.total>=10**p);
+[10,100,1000,5000,20000,100000].forEach(c=>A('cl'+c,`${fmt(c)}連打`,`合計${fmt(c)}回クリック`,()=>S.clicks>=c));
+[25,50,100,200].forEach(c=>A('co'+c,`コンボ${c}`,`コンボを${c}まで繋ぐ`,()=>S.bestCombo>=c));
+[1,10,50].forEach(c=>A('st'+c,`星拾い ${c}`,`ラッキースターを${c}個つかむ`,()=>S.stars>=c));
+[1,10,50].forEach(c=>A('fv'+c,`フィーバー ${c}`,`フィーバーを${c}回発動`,()=>S.fevers>=c));
+GENS.forEach((g,i)=>[1,50,100,200].forEach(c=>A(`g${i}_${c}`,`${g.n}×${c}`,`${g.n}を${c}個持つ`,()=>S.gens[i]>=c)));
+[1,5,25].forEach(c=>A('pr'+c,`覚醒 ${c}`,`${c}回覚醒する`,()=>S.prestiges>=c));
+
+// ---------- 状態 ----------
+const fresh=()=>({dp:0,total:0,run:0,clicks:0,gens:GENS.map(()=>0),ups:{},ach:{},crystals:0,prestiges:0,bestCombo:0,stars:0,fevers:0,fever:0,played:0,maxUnit:0,last:Date.now()});
+let S=fresh();
+let buffs=[]; // {k,label,mult,end}
+let combo=0,lastClick=0,mode=1,muted=false,shown=0,starT=20,feverOn=0,armed=0;
+
+const has=id=>!!S.ups[id];
+const sumUp=(k,base,op)=>UPS.reduce((a,u)=>u.kind===k&&has(u.id)?op(a,u.v):a,base);
+const crystalMult=()=>1+0.1*S.crystals;
+const achMult=()=>1+0.02*Object.keys(S.ach).length;
+const buffMult=k=>buffs.reduce((a,b)=>b.k===k?a*b.mult:a,1);
+const feverMult=()=>feverOn?sumUp('fm',1,(a,v)=>a*v):1;
+function genRate(i){
+  const o=S.gens[i];let m=1;
+  for(const t of MILE)if(o>=t)m*=2;
+  for(let k=0;k<GUT.length;k++)if(has(`u${i}_${k}`))m*=k>=5?3:2;
+  return GENS[i].r*m;
+}
+function baseDps(){let s=0;for(let i=0;i<GENS.length;i++)s+=S.gens[i]*genRate(i);return s*sumUp('gm',1,(a,v)=>a*v)*crystalMult()*achMult()}
+function dps(){return baseDps()*buffMult('p')*(feverOn?3*feverMult():1)}
+function clickVal(){
+  const b=(1*sumUp('cm',1,(a,v)=>a*v)+baseDps()*sumUp('cd',0,(a,v)=>a+v))*crystalMult();
+  return b*buffMult('c')*(feverOn?10*feverMult():1);
+}
+const critChance=()=>0.08+sumUp('kc',0,(a,v)=>a+v);
+const critMult=()=>has('k1')?30:12;
+const comboMult=()=>1+Math.floor(Math.min(combo,300)/10)*0.25;
+
+// ---------- 音 ----------
+let ac;
+function snd(f,d=.08,type='square',v=.05,slide=0,delay=0){
+  if(muted)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);
+    if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+d);
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.03);
+  }catch(e){}
+}
+const PENTA=[0,2,4,7,9];
+const note=s=>440*2**((PENTA[s%5]+12*Math.floor(s/5)-9)/12);
+const arp=(notes,gap=.06,type='square')=>notes.forEach((n,i)=>snd(note(n),.18,type,.05,0,i*gap));
+
+// ---------- 演出 ----------
+const cv=$('fx'),cx=cv.getContext('2d');let P=[];
+function fit(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',fit);fit();
+const COLS=['#ffe14d','#3ff2c0','#ffffff','#8fd3ff','#ffb36b','#ff8fa3'];
+function burst(x,y,n,pow=6,conf=false){
+  if(reduce)n=Math.ceil(n/4);
+  for(let i=0;i<n&&P.length<700;i++){
+    const a=Math.random()*Math.PI*2,s=(Math.random()*.8+.4)*pow;
+    P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(conf?4:2),l:1,d:.012+Math.random()*.02,c:COLS[i%COLS.length],z:conf?6+Math.random()*6:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,q:conf});
+  }
+}
+function drawFx(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  for(let i=P.length-1;i>=0;i--){
+    const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.985;p.l-=p.d;p.r+=p.vr;
+    if(p.l<=0||p.y>innerHeight+20){P.splice(i,1);continue}
+    cx.globalAlpha=Math.min(1,p.l*1.5);cx.fillStyle=p.c;
+    if(p.q){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.z/2,-p.z/4,p.z,p.z/2);cx.restore()}
+    else{cx.beginPath();cx.arc(p.x,p.y,p.z*p.l+1,0,7);cx.fill()}
+  }
+  cx.globalAlpha=1;
+}
+let pops=0;
+function pop(x,y,t,crit){
+  if(pops>40)return;pops++;
+  const e=document.createElement('div');e.className='pop'+(crit?' crit':'');e.textContent=t;
+  e.style.left=x+(Math.random()-.5)*50+'px';e.style.top=y+'px';
+  e.addEventListener('animationend',()=>{e.remove();pops--});
+  document.body.appendChild(e);
+}
+function banner(t,sub=''){
+  const b=$('banner');b.innerHTML='';const d=document.createElement('div');d.textContent=t;
+  if(sub){const s=document.createElement('small');s.textContent=sub;d.appendChild(s)}
+  b.appendChild(d);
+}
+function toast(t,sub){
+  const e=document.createElement('div');e.className='toast';e.textContent=t;
+  if(sub){const s=document.createElement('small');s.textContent=sub;e.appendChild(s)}
+  e.addEventListener('animationend',()=>e.remove());$('toasts').appendChild(e);
+}
+function shake(p=6){if(reduce)return;document.body.animate([{transform:`translate(${p}px,${-p/2}px)`},{transform:`translate(${-p}px,${p/2}px)`},{transform:'none'}],{duration:160})}
+function whiteFlash(){$('flashw').animate([{opacity:.9},{opacity:0}],{duration:reduce?200:700})}
+
+// ---------- クリック ----------
+const core=$('core');
+function hit(x,y){
+  const now=performance.now();
+  combo=now-lastClick<750?combo+1:1;lastClick=now;
+  if(combo>S.bestCombo)S.bestCombo=combo;
+  const crit=Math.random()<critChance();
+  let v=clickVal()*comboMult()*(crit?critMult():1);
+  gain(v);S.clicks++;
+  if(!feverOn){S.fever=Math.min(100,S.fever+(1.2+Math.min(combo,100)*.02)*sumUp('ff',1,(a,v)=>a*v));if(S.fever>=100)startFever()}
+  pop(x,y-30,'+'+fmt(v),crit);
+  burst(x,y,crit?40:10,crit?11:6);
+  core.animate([{transform:'scale(.88)'},{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:200});
+  if(crit){shake(9);snd(880,.25,'sawtooth',.06,2.2);pop(x,y-80,'クリティカル！',true)}
+  snd(note(combo%15),.09,feverOn?'triangle':'square',.045);
+  if(combo%50===0){banner(`${combo} COMBO!`,`×${comboMult().toFixed(2)}`);arp([5,7,9,10,12,14]);burst(x,y,50,12,true)}
+}
+core.addEventListener('pointerdown',e=>{e.preventDefault();hit(e.clientX,e.clientY)});
+core.addEventListener('click',e=>{if(e.detail===0){const r=core.getBoundingClientRect();hit(r.left+r.width/2,r.top+r.height/2)}});
+
+function gain(v){S.dp+=v;S.total+=v;S.run+=v}
+
+function startFever(){
+  feverOn=performance.now()+(12+sumUp('ft',0,(a,v)=>a+v))*1000;S.fevers++;S.fever=100;
+  document.body.classList.add('fever');banner('フィーバー！！','クリック×10 ・ 生産×3');whiteFlash();shake(12);
+  arp([0,2,4,5,7,9,10,12,14,15],.05,'square');
+  const r=core.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,120,14,true);
+}
+
+// ---------- 生成器 ----------
+function bulk(i,n){const c=GENS[i].c*R**S.gens[i];return c*(R**n-1)/(R-1)}
+function maxBuy(i){const c=GENS[i].c*R**S.gens[i];return Math.max(0,Math.floor(Math.log(S.dp*(R-1)/c+1)/Math.log(R)))}
+const gensEl=$('gens');
+gensEl.innerHTML=GENS.map((g,i)=>`<button class="gen" id="g${i}" data-i="${i}"><span class="ico" style="background:${g.col}">${g.k}</span><span><span class="gn" id="gn${i}"></span><br><span class="gd" id="gd${i}"></span><br><span class="gc" id="gc${i}"></span></span><span class="go" id="go${i}">0</span><i class="gp" id="gp${i}"></i></button>`).join('');
+gensEl.addEventListener('click',e=>{
+  const b=e.target.closest('.gen');if(!b||b.classList.contains('lock'))return;
+  const i=+b.dataset.i;let n=mode||maxBuy(i);if(!mode&&n<1)n=1;
+  const c=bulk(i,n);if(S.dp<c){snd(140,.12,'sawtooth',.04);return}
+  const before=S.gens[i];S.dp-=c;S.gens[i]+=n;
+  b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+  const r=b.getBoundingClientRect();burst(r.left+40,r.top+r.height/2,14,5);
+  snd(660,.07,'square',.05,1.5);snd(990,.08,'square',.04,1.3,.05);
+  const hitM=MILE.filter(t=>before<t&&S.gens[i]>=t);
+  if(hitM.length){banner(`${GENS[i].n} ×${2**hitM.length}！`,`${hitM[hitM.length-1]}個達成で生産アップ`);arp([0,4,7,12,16]);burst(r.left+40,r.top,60,10,true)}
+  ui(true);
+});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=+b.dataset.m;for(const x of $('modes').children)x.classList.toggle('on',x===b);ui(true)});
+
+// ---------- 強化 ----------
+let upKey='';
+function upVisible(u){if(has(u.id))return false;if(u.req)return S.gens[u.req.g]>=u.req.t;return S.total>=u.cost*.25}
+function renderUps(){
+  const list=UPS.filter(upVisible).sort((a,b)=>a.cost-b.cost).slice(0,30);
+  const k=list.map(u=>u.id).join();
+  if(k!==upKey){upKey=k;$('ups').innerHTML=list.length?list.map(u=>`<button class="up" data-u="${u.id}"><b>${u.name}</b><span>${u.desc}</span><em>${fmt(u.cost)}</em></button>`).join(''):'<div class="empty">もっと稼ぐと新しい強化が現れます</div>'}
+  let n=0;for(const b of $('ups').querySelectorAll('.up')){const u=UPS.find(x=>x.id===b.dataset.u);const ok=S.dp>=u.cost;b.classList.toggle('ok',ok);b.classList.toggle('no',!ok);if(ok)n++}
+  $('ubadge').hidden=!n;$('ubadge').textContent=n;
+}
+$('ups').addEventListener('click',e=>{
+  const b=e.target.closest('.up');if(!b)return;const u=UPS.find(x=>x.id===b.dataset.u);
+  if(S.dp<u.cost){snd(140,.12,'sawtooth',.04);return}
+  S.dp-=u.cost;S.ups[u.id]=1;const r=b.getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height/2,40,9,true);arp([7,9,12,14],.05);toast(u.name,u.desc);ui(true);
+});
+
+// ---------- 実績 ----------
+let achSeen=0;
+function checkAch(){
+  for(const a of ACH)if(!S.ach[a.id]&&a.f()){S.ach[a.id]=1;toast('実績解除：'+a.name,a.desc+' ・ 全生産+2%');arp([12,14,16,19],.07,'triangle');achDirty=1}
+}
+let achDirty=1;
+function renderAch(){
+  if(!achDirty)return;achDirty=0;
+  const n=Object.keys(S.ach).length;
+  $('anote').textContent=`${n} / ${ACH.length} 解除 ・ 全生産 +${n*2}%`;
+  $('achs').innerHTML=ACH.map(a=>`<div class="ach${S.ach[a.id]?' on':''}"><b>${S.ach[a.id]?a.name:'？？？'}</b>${a.desc}</div>`).join('');
+  const nb=n-achSeen;$('abadge').hidden=nb<=0;$('abadge').textContent=nb;
+}
+
+// ---------- 覚醒 ----------
+const pending=()=>Math.floor(Math.sqrt(S.run/1e9));
+$('pbtn').addEventListener('click',()=>{
+  const g=pending();if(g<1)return;
+  if(!armed){armed=1;$('pbtn').textContent='本当に覚醒する？もう一度押してください';$('pbtn').classList.add('warn');setTimeout(()=>{armed=0;ui(true)},4000);return}
+  armed=0;
+  const keep={total:S.total,clicks:S.clicks,ach:S.ach,crystals:S.crystals+g,prestiges:S.prestiges+1,bestCombo:S.bestCombo,stars:S.stars,fevers:S.fevers,played:S.played,maxUnit:S.maxUnit};
+  S=Object.assign(fresh(),keep);buffs=[];feverOn=0;document.body.classList.remove('fever');
+  whiteFlash();shake(14);banner('覚醒！',`結晶 +${fmt(g)} ・ 全体 ×${crystalMult().toFixed(1)}`);
+  arp([0,4,7,12,16,19,24,28],.08,'triangle');burst(innerWidth/2,innerHeight/2,200,16,true);
+  upKey='';achDirty=1;ui(true);save();
+});
+
+// ---------- ラッキースター ----------
+function spawnStar(){
+  const e=document.createElement('button');e.className='star';e.setAttribute('aria-label','ラッキースター');
+  e.innerHTML='<svg viewBox="0 0 100 100"><path d="M50 4l13 31 33 3-25 22 8 33-29-17-29 17 8-33L4 38l33-3z" fill="#ffe14d" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>';
+  e.style.left=20+Math.random()*(innerWidth-124)+'px';e.style.top=80+Math.random()*(innerHeight-200)+'px';
+  const kill=setTimeout(()=>e.remove(),13000);
+  e.addEventListener('pointerdown',ev=>{ev.preventDefault();clearTimeout(kill);e.remove();catchStar(ev.clientX,ev.clientY)});
+  e.addEventListener('click',ev=>{if(ev.detail===0){clearTimeout(kill);e.remove();catchStar(innerWidth/2,innerHeight/2)}});
+  document.body.appendChild(e);snd(1320,.3,'sine',.05,1.5);
+}
+function catchStar(x,y){
+  S.stars++;const dm=sumUp('sd',1,(a,v)=>a*v),now=performance.now(),r=Math.random();
+  whiteFlash();shake(10);burst(x,y,140,15,true);arp([12,14,16,19,21,24],.05,'triangle');
+  if(r<.42){buffs.push({k:'p',label:'生産×7',mult:7,end:now+30000*dm});banner('フレンジー！','30秒間 生産×7')}
+  else if(r<.72){const v=Math.max(Math.min(S.dp*.15,baseDps()*900),77*clickVal());gain(v);banner('ラッキー！','+'+fmt(v));pop(x,y,'+'+fmt(v),true)}
+  else if(r<.9){buffs.push({k:'c',label:'クリック×77',mult:77,end:now+12000*dm});banner('クリック祭り！','12秒間 クリック×77')}
+  else{startFever()}
+}
+
+// ---------- 画面更新 ----------
+function ui(force){
+  $('dps').textContent='毎秒 '+fmt(dps());
+  for(let i=0;i<GENS.length;i++){
+    const g=GENS[i],b=$('g'+i),vis=i===0||S.gens[i]>0||S.gens[i-1]>0||S.total>=g.c*.5;
+    const prevVis=i===0||S.gens[i-1]>0||S.total>=GENS[i-1].c*.5;
+    b.hidden=!vis&&!prevVis;b.classList.toggle('lock',!vis);
+    let n=mode||maxBuy(i);if(!mode&&n<1)n=1;const c=bulk(i,n),ok=S.dp>=c;
+    b.classList.toggle('ok',ok&&vis);b.classList.toggle('no',!ok);
+    $('gn'+i).textContent=vis?g.n:'？？？';
+    $('gd'+i).textContent=vis?(S.gens[i]?`1個 毎秒${fmt(genRate(i)*crystalMult()*achMult())} ・ ${g.d}`:g.d):'まだ知らない快楽';
+    $('gc'+i).textContent=(n>1?`${n}個 `:'')+fmt(c);
+    $('go'+i).textContent=S.gens[i];
+    const nx=MILE.find(t=>t>S.gens[i]),pv=[0,...MILE].filter(t=>t<=S.gens[i]).pop();
+    $('gp'+i).style.width=nx?((S.gens[i]-pv)/(nx-pv)*100)+'%':'100%';
+  }
+  renderUps();renderAch();
+  const g=pending();
+  $('pbig').textContent='+'+fmt(g)+' 結晶';
+  $('pnext').textContent=`所持 ${fmt(S.crystals)} 個（全体 ×${crystalMult().toFixed(1)}）・ 次の1個まで あと ${fmt(Math.max(0,(g+1)**2*1e9-S.run))}`;
+  if(!armed){$('pbtn').disabled=g<1;$('pbtn').textContent=g<1?'今回の稼ぎ 10億 で覚醒できます':'覚醒する';$('pbtn').classList.remove('warn')}
+  const t=Math.floor(S.played);
+  $('stats').innerHTML=[['累計ドーパミン',fmt(S.total)],['クリック数',fmt(S.clicks)],['最高コンボ',S.bestCombo],['つかんだ星',S.stars],['フィーバー回数',S.fevers],['覚醒回数',S.prestiges],['プレイ時間',`${Math.floor(t/3600)}時間${Math.floor(t/60)%60}分`]].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
+}
+
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[role=tab]');if(!b)return;
+  for(const x of $('tabs').children){x.setAttribute('aria-selected',x===b);$(x.dataset.p).hidden=x!==b}
+  if(b.dataset.p==='pa'){achSeen=Object.keys(S.ach).length;achDirty=1;renderAch()}
+});
+$('mute').addEventListener('click',()=>{muted=!muted;$('mute').textContent=muted?'音 オフ':'音 オン';$('mute').setAttribute('aria-pressed',muted)});
+$('savebtn').addEventListener('click',()=>{save();toast('保存しました')});
+$('mok').addEventListener('click',()=>{$('modal').hidden=true;arp([0,4,7,12])});
+
+// ---------- 保存 ----------
+function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>S);
+addEventListener('pagehide',save);
+
+// ---------- ループ ----------
+let prev=performance.now(),acc=0,acc2=0,acc3=0;
+function loop(now){
+  const dt=Math.min(1,(now-prev)/1000);prev=now;
+  gain(dps()*dt);S.played+=dt;
+  if(feverOn&&now>feverOn){feverOn=0;S.fever=0;document.body.classList.remove('fever')}
+  if(feverOn)S.fever=Math.max(0,(feverOn-now)/((12+sumUp('ft',0,(a,v)=>a+v))*10));
+  else if(now-lastClick>1500)S.fever=Math.max(0,S.fever-dt*3);
+  if(now-lastClick>750&&combo){combo=0}
+  buffs=buffs.filter(b=>b.end>now);
+  starT-=dt;if(starT<=0){spawnStar();const sm=sumUp('ss',1,(a,v)=>a*v);starT=(30+Math.random()*50)*sm}
+  // 数字が転がって増える
+  shown+=(S.dp-shown)*Math.min(1,dt*12);if(Math.abs(S.dp-shown)<.05||shown>S.dp*1.5)shown=S.dp;
+  $('dp').textContent=fmt(shown);
+  $('combo').innerHTML=combo>1?`${combo} コンボ <small>×${comboMult().toFixed(2)}</small>`:'';
+  $('fbar').firstElementChild.style.width=S.fever+'%';$('fpct').textContent=feverOn?`残り${Math.ceil((feverOn-now)/1000)}秒`:Math.floor(S.fever)+'%';
+  $('buffs').innerHTML=buffs.map(b=>`<span class="buff">${b.label} ${Math.ceil((b.end-now)/1000)}秒</span>`).join('');
+  const u=unitIdx(S.dp);if(u>S.maxUnit){S.maxUnit=u;banner('単位突破！',`「${UNITS[u]}」の世界へ`);arp([0,4,7,11,12,16],.06);whiteFlash();burst(innerWidth/2,innerHeight*.35,90,13,true)}
+  acc+=dt;acc2+=dt;acc3+=dt;
+  if(acc>.12){acc=0;ui()}
+  if(acc2>1){acc2=0;checkAch()}
+  if(acc3>10){acc3=0;save()}
+  drawFx();
+  requestAnimationFrame(loop);
+}
+
+function start(d){
+  let saved=d&&d.gens?d:null;
+  if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  if(saved){S=Object.assign(fresh(),saved);S.gens=GENS.map((_,i)=>saved.gens?.[i]||0)}
+  shown=S.dp;S.fever=Math.min(S.fever||0,99);
+  const away=Math.min(8*3600,(Date.now()-(S.last||Date.now()))/1000);
+  if(saved&&!(d&&d.gens)&&away>60){const v=baseDps()*away*.5;if(v>0){gain(v);$('mh').textContent='おかえり！';$('mp').textContent=`留守の${Math.floor(away/60)}分間に、コアが ${fmt(v)} ドーパミンを溜めていました。`;$('modal').hidden=false}}
+  ui(true);requestAnimationFrame(t=>{prev=t;loop(t)});
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
